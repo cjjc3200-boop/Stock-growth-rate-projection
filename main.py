@@ -12,7 +12,8 @@ Usage:
 Reads: data/prices.csv
 Columns: ticker, date, close
 
-Standard library only.
+Standard library only for the ranking. If matplotlib is installed, the
+script also saves a growth-of-$100 chart to charts/cagr_ranking.png.
 """
 
 import csv
@@ -25,6 +26,9 @@ DATA_FILE = os.path.join(
 )
 TOP_N = 15
 DISCLAIMER = "Past growth only -- not investment advice."
+CHART_FILE = os.path.join(
+    os.path.dirname(os.path.abspath(__file__)), "charts", "cagr_ranking.png"
+)
 
 
 def parse_date(text):
@@ -113,6 +117,37 @@ def main():
     print("\n%d ticker(s) ranked by CAGR." % len(results))
     if skipped:
         print("Skipped (not enough data): %s" % ", ".join(sorted(skipped)))
+
+    try:
+        import matplotlib
+        matplotlib.use("Agg")
+        import matplotlib.pyplot as plt
+    except ImportError:
+        print("\nmatplotlib not installed -- skipping chart.")
+        print("Install it with: pip install matplotlib")
+        print(DISCLAIMER)
+        return 0
+
+    plt.figure(figsize=(10, 6))
+    for ticker, series in sorted(by_ticker.items()):
+        if len(series) < 2:
+            continue
+        base = series[0][1]
+        if base <= 0:
+            continue
+        years = [p[0].year for p in series]
+        growth = [p[1] / base * 100.0 for p in series]
+        plt.plot(years, growth, marker="o", markersize=3, label=ticker)
+    plt.axhline(100, color="#999", linestyle=":", linewidth=1)
+    plt.title("Growth of $100 at the first recorded price (split-adjusted)")
+    plt.xlabel("Year")
+    plt.ylabel("Value of $100 (USD)")
+    plt.legend()
+    plt.grid(alpha=0.3)
+    plt.tight_layout()
+    os.makedirs(os.path.dirname(CHART_FILE), exist_ok=True)
+    plt.savefig(CHART_FILE, dpi=150)
+    print("\nChart saved to %s" % CHART_FILE)
     print(DISCLAIMER)
     return 0
 
