@@ -8,11 +8,11 @@ Calculates each ticker's **CAGR** from real historical prices and ranks them.
 
 | Rank | Ticker | CAGR | $1,000 would have become |
 |------|--------|------|---------------------------|
-| 1 | NVDA | **60.30%** | $60,300 |
-| 2 | AAPL | **28.26%** | $8,300 |
-| 3 | MSFT | **25.61%** | $7,100 |
-| 4 | AMZN | **22.38%** | $5,400 |
-| 5 | KO | **5.98%** | $1,600 |
+| 1 | NVDA | **60.30%** | $69,900 |
+| 2 | AAPL | **28.26%** | $9,400 |
+| 3 | MSFT | **25.61%** | $7,800 |
+| 4 | AMZN | **22.38%** | $6,200 |
+| 5 | KO | **5.98%** | $1,700 |
 
 Over the same nine years a savings account paid roughly 0.5% a year. The spread between the best and worst performer here is enormous — and that spread is the entire point of the disclaimer below.
 
